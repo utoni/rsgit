@@ -1,4 +1,5 @@
-use super::{RepoCtx, TreeItem, breadcrumbs, human_size, render_html, rev_query};
+use super::{RepoCtx, TreeItem, breadcrumbs, render_html, rev_query};
+use crate::util::human_size_parts;
 use maud::{Markup, PreEscaped, html};
 
 fn mode_str(it: &TreeItem) -> &'static str {
@@ -44,7 +45,7 @@ pub fn tree_page(
         (breadcrumbs(ctx, "tree", path, rev))
         "\n\t"
         .table-scroll { table .grid {
-            thead { tr { th { "Mode" } th { "Name" } th .num { "Size" } }}
+            thead { tr { th { "Mode" } th { "Name" } th .num .size { "Size" } }}
             "\n\t"
             tbody {
                 @if !path.is_empty() {
@@ -74,7 +75,12 @@ pub fn tree_page(
                                 (it.name)
                             }
                         }
-                        td .num .nowrap { @if it.is_dir { "" } @else { (human_size(it.size)) } }
+                        td .num .nowrap .size {
+                            @if it.is_dir { "" } @else {
+                                @let (number, unit) = human_size_parts(it.size);
+                                span .sz { (number) span .unit { " " (unit) } }
+                            }
+                        }
                     }
                 }
                 "\n\t"

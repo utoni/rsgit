@@ -51,7 +51,7 @@ fn civil_from_days(z: i64) -> (i64, u32, u32) {
     (if m <= 2 { y + 1 } else { y }, m as u32, d as u32)
 }
 
-pub fn human_size(bytes: usize) -> String {
+pub fn human_size_parts(bytes: usize) -> (String, &'static str) {
     const UNITS: [&str; 5] = ["B", "KiB", "MiB", "GiB", "TiB"];
     let mut v = bytes as f64;
     let mut i = 0;
@@ -60,10 +60,15 @@ pub fn human_size(bytes: usize) -> String {
         i += 1;
     }
     if i == 0 {
-        format!("{bytes} B")
+        (bytes.to_string(), UNITS[0])
     } else {
-        format!("{v:.1} {}", UNITS[i])
+        (format!("{v:.1}"), UNITS[i])
     }
+}
+
+pub fn human_size(bytes: usize) -> String {
+    let (number, unit) = human_size_parts(bytes);
+    format!("{number} {unit}")
 }
 
 pub fn looks_binary(data: &[u8]) -> bool {

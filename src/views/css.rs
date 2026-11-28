@@ -56,6 +56,10 @@ table.grid th{text-align:left;font-weight:700;color:var(--muted);
 table.grid td{padding:9px 10px;overflow-wrap:anywhere;border-bottom:1px solid var(--rule);vertical-align:top}
 table.grid tr:hover td{background:var(--panel)}
 .num{text-align:right;color:var(--faint);font-variant-numeric:tabular-nums}
+table.grid th.num{text-align:right}
+table.grid th.size,table.grid td.size{padding-right:4.2em}
+.sz{position:relative;display:inline-block}
+.sz .unit{position:absolute;left:100%;white-space:pre}
 .nowrap{white-space:nowrap}
 .repo-name{overflow-wrap:anywhere;word-break:break-word;min-width:min(12ch,30vw)}
 .desc{overflow-wrap:anywhere}
